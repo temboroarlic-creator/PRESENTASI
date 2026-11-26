@@ -1,0 +1,18 @@
+/* Material 3 readability refinements; definitions remain full length */
+.lesson3-slide .l3-wrap{gap:clamp(10px,1.2vh,16px)}
+.lesson3-slide h2{font-size:clamp(30px,3vw,44px);line-height:1.28}
+.lesson3-slide .l3-ar{font-size:clamp(19px,1.55vw,25px);line-height:1.58}
+.lesson3-slide .l3-ar.l3-large{font-size:clamp(21px,1.75vw,28px);line-height:1.62}
+.lesson3-slide .l3-quote-panel,.lesson3-slide .l3-indo-panel{gap:10px;padding:clamp(14px,1.6vw,24px)}
+.lesson3-slide .l3-method-row{min-height:104px;padding:13px 15px}
+.lesson3-slide .l3-method-copy .l3-ar{font-size:clamp(17px,1.25vw,20px);line-height:1.45}
+.lesson3-slide .l3-strategy-bubble{min-height:190px;padding:14px 12px;gap:6px}
+.lesson3-slide .l3-strategy-bubble .l3-ar{font-size:clamp(16px,1.1vw,18px);line-height:1.42}
+.lesson3-slide .l3-timeline{gap:8px}
+.lesson3-slide .l3-timeline-content{padding:11px 14px}
+.lesson3-slide .l3-timeline-content .l3-ar{font-size:clamp(17px,1.25vw,20px);line-height:1.45}
+.lesson3-slide .l3-practice-copy .l3-ar{font-size:clamp(18px,1.3vw,21px);line-height:1.45}
+.lesson3-slide .l3-conclusion-point .l3-ar{font-size:clamp(17px,1.2vw,20px);line-height:1.45}
+.lesson3-slide .l3-method-names{padding:10px 16px;border:1px solid var(--rim);border-radius:16px;background:rgba(255,255,255,.06);text-align:center}
+
+.load-error{max-width:640px;margin:10vh auto;padding:28px;text-align:center;border-radius:24px}.load-error h2{font-size:clamp(28px,4vw,42px)}.load-error p{font-size:18px;line-height:1.6;margin-top:12px}

@@ -1,0 +1,60 @@
+/* Material 2 only: sequential bilingual bar chart */
+.lesson2-retention-slide{align-content:start}
+.lesson2-retention-slide .retention-wrap{width:min(1180px,100%);gap:clamp(9px,1.3vh,16px);margin:auto}
+.retention-heading{display:grid;justify-items:center;gap:4px;text-align:center}
+.retention-kicker{font:700 clamp(13px,1vw,16px)/1.2 system-ui,sans-serif;color:var(--sand);letter-spacing:.06em}
+.lesson2-retention-slide h2{font-size:clamp(29px,3vw,45px);line-height:1.28;margin:0}
+.lesson2-retention-slide .sub{font-size:clamp(16px,1.25vw,21px);line-height:1.35;margin:0}
+.retention-step-status{display:flex;align-items:center;gap:14px;padding:10px 16px;border-radius:18px;max-width:880px;width:100%;margin-inline:auto;background:linear-gradient(110deg,rgba(255,255,255,.12),rgba(255,255,255,.035)),var(--glass)}
+.retention-step-count{min-width:66px;padding:8px 10px;border-radius:14px;text-align:center;color:var(--sand);font:800 20px system-ui,sans-serif;background:color-mix(in srgb,var(--sand) 14%,transparent);border:1px solid color-mix(in srgb,var(--sand) 36%,transparent)}
+.retention-step-copy{display:grid;gap:2px;min-width:0;text-align:right}
+.retention-step-copy strong{font:700 clamp(16px,1.4vw,20px)/1.4 'Amiri','Traditional Arabic',serif;color:var(--ink)}
+.retention-step-copy small{font:500 clamp(12px,.95vw,14px)/1.4 system-ui,sans-serif;color:var(--sub);text-align:right}
+.retention-step-icon{margin-inline-start:auto;color:var(--aqua);font-size:24px}
+.retention-chart-shell{width:100%;grid-template-columns:48px minmax(0,1fr);gap:14px;padding:clamp(12px,1.4vw,20px);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035)),var(--glass);box-shadow:0 18px 48px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.2)}
+.retention-axis{height:clamp(190px,34vh,290px);font-size:13px}
+.retention-columns{height:auto;min-height:clamp(260px,42vh,360px);grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(7px,1vw,14px);align-items:stretch}
+.retention-col{grid-template-rows:clamp(190px,34vh,290px) minmax(58px,auto);gap:8px;padding:0 4px;opacity:0;visibility:hidden;transform:translateY(14px) scale(.985);filter:blur(5px);transition:opacity .35s ease,transform .45s ease,filter .35s ease,visibility .35s}
+.retention-col.revealed{opacity:1;visibility:visible;transform:none;filter:none}
+.retention-plot{height:100%;min-height:0;border-bottom:1px solid rgba(255,255,255,.42);background:repeating-linear-gradient(to top,transparent 0 calc(20% - 1px),rgba(255,255,255,.12) calc(20% - 1px) 20%)}
+.retention-bar{height:0;width:min(58px,62%);max-height:100%;border-radius:13px 13px 4px 4px;background:linear-gradient(180deg,var(--aqua),color-mix(in srgb,var(--aqua) 36%,var(--sand)));box-shadow:0 0 24px color-mix(in srgb,var(--aqua) 28%,transparent),inset 0 1px 0 rgba(255,255,255,.58);transition:height .78s cubic-bezier(.2,.8,.2,1)}
+.retention-col.revealed .retention-bar{height:var(--value)}
+.retention-number-desktop{bottom:calc(var(--value) + 8px);font-size:clamp(15px,1.25vw,20px);opacity:0;transform:translate(-50%,8px);transition:opacity .3s ease,transform .35s ease}
+.retention-col.revealed .retention-number-desktop{opacity:1;transform:translate(-50%,0)}
+.retention-number-mobile{display:none}
+.retention-cat{gap:4px;align-content:start;min-width:0;padding:0 2px}
+.retention-cat .dual-ar{font-size:clamp(17px,1.35vw,22px);line-height:1.45;min-height:1.45em}
+.retention-cat .dual-id{font-size:clamp(12px,.98vw,15px);line-height:1.35;min-height:2.5em;display:block;text-align:center;overflow-wrap:anywhere}
+.lesson2-retention-slide .lesson2-note{margin:0;text-align:center;font-size:clamp(12px,.95vw,14px);line-height:1.4;color:var(--sub)}
+.chart-step-active .reveal-hint{opacity:.95}
+@media(max-width:820px){
+ .lesson2-retention-slide{align-content:start}
+ .lesson2-retention-slide .retention-wrap{gap:9px}
+ .lesson2-retention-slide h2{font-size:clamp(26px,6.6vw,34px);line-height:1.3}
+ .lesson2-retention-slide .sub{font-size:15px;line-height:1.4}
+ .retention-step-status{padding:8px 10px;gap:9px;border-radius:15px}
+ .retention-step-count{min-width:54px;padding:7px 6px;font-size:17px}
+ .retention-step-copy strong{font-size:16px;line-height:1.35}
+ .retention-step-copy small{font-size:11px}
+ .retention-step-icon{font-size:20px}
+ .retention-chart-shell{grid-template-columns:1fr;padding:10px;gap:8px;border-radius:20px}
+ .retention-axis{display:none}
+ .retention-columns{height:auto;min-height:0;display:grid;grid-template-columns:1fr;gap:9px;direction:rtl}
+ .retention-col{grid-template-columns:minmax(0,1fr) 58px;grid-template-rows:auto 11px;grid-template-areas:"label value" "bar value";gap:5px 10px;padding:10px 11px;border:1px solid var(--rim);border-radius:16px;background:rgba(255,255,255,.055);min-height:68px}
+ .retention-cat{grid-area:label;text-align:right;gap:1px}
+ .retention-cat .dual-ar{font-size:19px;text-align:right;line-height:1.35;min-height:0}
+ .retention-cat .dual-id{font-size:13px;text-align:right;line-height:1.3;min-height:0}
+ .retention-plot{grid-area:bar;height:11px;min-height:11px;border:0;border-radius:999px;background:rgba(255,255,255,.13);overflow:hidden;display:block}
+ .retention-bar{height:100%;width:0;border-radius:999px;transition:width .72s cubic-bezier(.2,.8,.2,1)}
+ .retention-col.revealed .retention-bar{height:100%;width:var(--value)}
+ .retention-number-desktop{display:none}
+ .retention-number-mobile{display:block;grid-area:value;align-self:center;text-align:center;color:var(--sand);font:800 19px system-ui,sans-serif}
+ .lesson2-retention-slide .lesson2-note{font-size:11px}
+}
+@media(max-height:720px) and (min-width:821px){
+ .lesson2-retention-slide .retention-wrap{gap:7px}
+ .retention-chart-shell{padding:10px 14px}
+ .retention-columns{min-height:235px}
+ .retention-col{grid-template-rows:clamp(155px,29vh,210px) minmax(48px,auto)}
+ .retention-axis{height:clamp(155px,29vh,210px)}
+}

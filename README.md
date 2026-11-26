@@ -1,1 +1,58 @@
-# PRESENTASI
+# Khulasah Durus — GitHub Pages + PWA
+
+Website presentasi interaktif dengan materi terpisah agar revisi dapat dilakukan per bagian.
+
+## Struktur proyek
+
+- `index.html` — kerangka halaman, beranda, sidebar, dan kontrol presentasi.
+- `content/material-1.html` — isi Materi 1.
+- `content/material-2.html` — isi Materi 2 (Diklat Mengajar).
+- `content/material-3.html` — isi Materi 3 (البيئة اللغوية العربية).
+- `assets/css/base.css` — gaya dasar dan tema/background.
+- `assets/css/desktop.css` — tata letak PC dan fullscreen.
+- `assets/css/mobile.css` — tata letak HP dan safe-area.
+- `assets/css/material-2-chart.css` — diagram batang dan reveal berurutan Materi 2.
+- `assets/css/material-3.css` — penyempurnaan tampilan Materi 3.
+- `assets/js/app.js` — navigasi, pengaturan tema, audio, dan interaksi.
+- `manifest.webmanifest` dan `service-worker.js` — dukungan PWA dan cache offline.
+
+## Upload ke GitHub
+
+1. Buat repository GitHub baru.
+2. Upload seluruh isi folder proyek ini (bukan folder ZIP-nya saja).
+3. Buka **Settings → Pages**.
+4. Pada **Build and deployment**, pilih **Deploy from a branch**.
+5. Pilih branch `main` dan folder `/ (root)`, lalu Save.
+6. Buka URL GitHub Pages setelah deployment selesai.
+
+## Menjalankan secara lokal
+
+Karena konten materi dimuat dari file HTML terpisah, jangan membuka `index.html` langsung dengan `file://`.
+Jalankan server lokal dari folder proyek:
+
+```bash
+python -m http.server 8000
+```
+
+Kemudian buka `http://localhost:8000`.
+
+## PWA
+
+Setelah dipublikasikan melalui HTTPS (GitHub Pages sudah mendukung HTTPS), buka website dari Chrome/Edge lalu pilih **Install app / Add to Home screen**. Setelah aset inti berhasil dicache, materi dan background utama dapat dibuka offline. Ikon Lucide dari CDN memerlukan koneksi internet; ikon fallback tetap tersedia jika CDN tidak termuat.
+
+## Revisi berikutnya
+
+- Revisi teks Materi 2: edit `content/material-2.html`.
+- Revisi diagram batang Materi 2: edit `assets/css/material-2-chart.css` dan bagian diagram di `content/material-2.html`.
+- Revisi teks Materi 3: edit `content/material-3.html`.
+- Revisi tampilan PC: edit `assets/css/desktop.css`.
+- Revisi tampilan HP: edit `assets/css/mobile.css`.
+- Revisi warna/background global: edit `assets/css/base.css`.
+
+Catatan isi: persentase diagram pada Materi 2 dipertahankan sesuai slide sumber dan ditampilkan sebagai materi presentasi, bukan klaim hasil penelitian yang diverifikasi.
+
+## Catatan revisi diagram Materi 2
+
+Setiap klik **Berikutnya** menampilkan satu kategori sebagai satu paket: batang, angka persentase, teks Arab, dan terjemahan Indonesia. Klik **Sebelumnya** menyembunyikan kembali kategori terakhir. Pengaturan ini khusus untuk slide diagram Materi 2; pengaturan tampil bertahap pada slide lain tetap mengikuti pilihan di panel pengaturan.
+
+Saat memperbarui file untuk versi baru, ubah nilai `CACHE_NAME` di `service-worker.js` (misalnya `v1.0.1`) agar browser mengambil aset terbaru, bukan memakai cache versi sebelumnya.

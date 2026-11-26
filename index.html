@@ -1,0 +1,214 @@
+<!doctype html>
+
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>خلاصة الدروس | منصة تعليمية</title>
+
+<link href="assets/css/base.css" rel="stylesheet"/><link href="assets/css/desktop.css" rel="stylesheet"/><link href="assets/css/mobile.css" rel="stylesheet"/><link href="assets/css/material-2-chart.css" rel="stylesheet"/><link href="assets/css/material-3.css" rel="stylesheet"/><meta content="#06283a" name="theme-color"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><link href="manifest.webmanifest" rel="manifest"/><link href="assets/icons/icon-192.png" rel="icon" type="image/png"/><link href="assets/icons/icon-192.png" rel="apple-touch-icon"/></head>
+<body class="home-mode" data-theme="ocean">
+<div class="bg" id="bg"></div>
+<div class="grade"></div>
+<div class="app">
+<aside class="sidebar glass" id="sidebar">
+<div class="brand"><i data-lucide="book-marked" style="width:28px;height:28px;color:var(--aqua)"></i><h1>خلاصة الدروس</h1></div>
+<button class="back-home" id="backToMaterials" type="button"><i data-lucide="layout-grid"></i><span>المواد التعليمية</span></button>
+<nav class="nav" id="nav"></nav>
+<div class="tools">
+<button aria-label="إعدادات العرض" class="mag" id="settingsToggle" title="إعدادات العرض"><i data-lucide="sliders-horizontal"></i></button>
+<button aria-label="تبديل الصوت" class="mag" id="sound" title="الصوت"><i data-lucide="volume-2"></i></button>
+<button aria-label="مؤشر العرض" class="mag" id="pointerToggle" title="مؤشر العرض (P)"><i data-lucide="mouse-pointer-2"></i></button>
+<button aria-label="ملء الشاشة" class="mag" id="fullscreen" title="ملء الشاشة (F)"><i data-lucide="maximize"></i></button>
+<button aria-label="طي القائمة" class="mag" id="toggle" title="توسيع / طي"><i data-lucide="panel-left-close"></i></button>
+</div>
+</aside>
+<section aria-label="إعدادات العرض" class="settings-panel glass" hidden="" id="settingsPanel">
+<div class="settings-head">
+<div>
+<p class="settings-kicker">تخصيص العرض</p>
+<h2>إعدادات العرض</h2>
+</div>
+<button aria-label="إغلاق الإعدادات" class="settings-close" id="closeSettings">×</button>
+</div>
+<div class="settings-section">
+<h3>اختيار الخلفية</h3><p class="settings-note" style="padding:0 0 9px">اختر إحدى الخلفيات الأصلية أو الزخرفية المضافة.</p>
+<div class="theme-grid">
+<button aria-pressed="true" class="theme-choice active" data-theme-choice="ocean"><span class="theme-swatch swatch-ocean"></span><span>المحيط</span></button>
+<button aria-pressed="false" class="theme-choice" data-theme-choice="midnight"><span class="theme-swatch swatch-midnight"></span><span>الليل الملكي</span></button>
+<button aria-pressed="false" class="theme-choice" data-theme-choice="emerald"><span class="theme-swatch swatch-emerald"></span><span>الأخضر الزمردي</span></button>
+<button aria-pressed="false" class="theme-choice" data-theme-choice="royal"><span class="theme-swatch swatch-royal"></span><span>البنفسجي</span></button>
+<button aria-pressed="false" class="theme-choice" data-theme-choice="bronze"><span class="theme-swatch swatch-bronze"></span><span>البرونزي</span></button>
+<button aria-pressed="false" class="theme-choice" data-theme-choice="motif-orange"><span class="theme-swatch swatch-motif-orange"></span><span>نقوش برتقالية</span></button>
+<button aria-pressed="false" class="theme-choice" data-theme-choice="mandala-green"><span class="theme-swatch swatch-mandala-green"></span><span>مندالا خضراء</span></button>
+<button aria-pressed="false" class="theme-choice" data-theme-choice="tropical-coast"><span class="theme-swatch swatch-tropical-coast"></span><span>الساحل الاستوائي</span></button>
+<button aria-pressed="false" class="theme-choice" data-theme-choice="mandala-purple"><span class="theme-swatch swatch-mandala-purple"></span><span>نقوش بنفسجية</span></button>
+<button aria-pressed="false" class="theme-choice" data-theme-choice="paisley-night"><span class="theme-swatch swatch-paisley-night"></span><span>نقوش ليلية</span></button>
+</div>
+</div>
+<div class="settings-section">
+<h3>طريقة ظهور المحتوى</h3>
+<label class="mode-option"><input checked="" name="revealMode" type="radio" value="auto"/><span class="mode-copy"><strong>عرض كامل</strong><small>تظهر جميع البطاقات والنقاط معًا بحركة متتابعة عند فتح الشريحة.</small></span></label>
+<label class="mode-option"><input name="revealMode" type="radio" value="step"/><span class="mode-copy"><strong>كشف تدريجي</strong><small>تظهر بطاقة أو نقطة واحدة في كل نقرة أو ضغطة، مع مؤثر صوتي خاص.</small></span></label>
+</div>
+<div class="settings-section dim-section">
+<div class="dim-label"><h3>تعتيم الخلفية</h3><strong id="dimValue">٥٥٪</strong></div>
+<input aria-label="درجة تعتيم الخلفية" id="dimRange" max="80" min="0" step="1" type="range" value="55"/>
+<div class="dim-scale"><span>فاتح</span><span>داكن</span></div>
+</div>
+<p class="settings-note">يمكن تغيير هذه الإعدادات أثناء العرض دون فقدان الشريحة الحالية.</p>
+</section>
+<button aria-label="إعدادات العرض" class="settings-fab glass" id="settingsFab" title="إعدادات العرض"><i data-lucide="sliders-horizontal"></i></button>
+<button aria-label="العودة إلى قائمة المواد" class="home-fab glass" id="homeFab" title="قائمة المواد"><i data-lucide="layout-grid"></i></button>
+<main class="stage" id="stage">
+<section aria-label="قائمة المواد التعليمية" class="materials-home" id="materialsHome">
+<div class="home-wrap">
+<div class="home-brand">
+<div class="home-brand-icon"><i data-lucide="book-open-check"></i></div>
+<span>منصة تعليمية تفاعلية</span>
+</div>
+<h2 class="home-title">المواد التعليمية</h2>
+<p class="home-subtitle">اختر المادة التي ترغب في دراستها</p>
+<div class="materials-grid">
+<button class="glass material-card material-card-active" id="openLesson1" type="button">
+<div class="material-card-top">
+<span class="material-number">المادة ٠١</span>
+<span class="material-status"><i data-lucide="check-circle-2"></i> متاحة الآن</span>
+</div>
+<div class="material-icon"><i data-lucide="book-marked"></i></div>
+<div class="material-copy">
+<h3>خلاصة دروس الشيخ هشام الجزائري</h3>
+<p>منهج تعليم اللغة العربية للمرحلة المتوسطة والمتقدمة</p>
+</div>
+<div class="material-meta">
+<span><i data-lucide="layers"></i> ١٢ شريحة</span>
+<span class="material-start">ابدأ الدراسة <i data-lucide="arrow-up-left"></i></span>
+</div>
+</button>
+<button class="glass material-card material-card-active material-card-second" id="openLesson2" type="button">
+<div class="material-card-top">
+<span class="material-number">المادة ٠٢</span>
+<span class="material-status"><i data-lucide="check-circle-2"></i> متاحة الآن</span>
+</div>
+<div class="material-icon"><i data-lucide="graduation-cap"></i></div>
+<div class="material-copy">
+<h3>سمات المعلم الناجح</h3>
+<p>Karakter Guru yang Sukses dan Profesionalitas dalam Mengajar</p>
+</div>
+<div class="material-meta">
+<span><i data-lucide="layers"></i> ٣٠ شريحة</span>
+<span class="material-start">ابدأ الدراسة <i data-lucide="arrow-up-left"></i></span>
+</div>
+</button>
+<button class="glass material-card material-card-active material-card-third" id="openLesson3" type="button">
+<div class="material-card-top">
+<span class="material-number">المادة ٠٣</span>
+<span class="material-status"><i data-lucide="check-circle-2"></i> متاحة الآن</span>
+</div>
+<div class="material-icon"><i data-lucide="languages"></i></div>
+<div class="material-copy">
+<h3>البيئة اللغوية العربية</h3>
+<p>Lingkungan Bahasa Arab dalam Pembelajaran Bahasa Arab bagi Penutur Non-Arab</p>
+</div>
+<div class="material-meta">
+<span><i data-lucide="layers"></i> ٢٤ شريحة</span>
+<span class="material-start">ابدأ الدراسة <i data-lucide="arrow-up-left"></i></span>
+</div>
+</button>
+</div>
+<p class="home-footer">معهد الفتح • تمبورو • أرليك</p>
+</div>
+</section>
+<!-- 1 -->
+
+<!-- 2 -->
+
+<!-- 3 -->
+
+<!-- 4 -->
+
+<!-- 5 -->
+
+<!-- 6 -->
+
+<!-- 7 -->
+
+<!-- 8 -->
+
+<!-- 9 -->
+
+<!-- 10 -->
+
+<!-- 11 -->
+
+<!-- 12 -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div aria-live="off" data-content-root="true" id="slideContainer"></div></main>
+</div>
+<div class="glass bottom" id="bottom"></div>
+<button aria-label="السابق أو إخفاء آخر نقطة" class="arrow glass mag" id="prev" style="left:calc(50% + 18px)" title="السابق / إخفاء آخر نقطة"><i data-lucide="chevron-right"></i></button>
+<button aria-label="التالي أو كشف العنصر التالي" class="arrow glass mag" id="next" style="left:calc(50% - 68px)" title="التالي / كشف العنصر التالي"><i data-lucide="chevron-left"></i></button>
+<div class="foot" id="foot"></div>
+<div aria-hidden="true" class="progress"><span id="progressBar"></span></div>
+<div aria-hidden="true" class="laser" id="laser"></div>
+<div aria-hidden="true" class="blackout" id="blackout"></div>
+<div aria-live="polite" class="reveal-hint" id="revealHint">اضغط التالي لإظهار العنصر التالي</div>
+
+
+<script defer="defer" src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script><script defer="defer" src="assets/js/app.js"></script></body>
+</html>
