@@ -65,3 +65,14 @@ Saat memperbarui file untuk versi baru, ubah nilai `CACHE_NAME` di `service-work
 - Definisi البيئة, البيئة اللغوية, البيئة الرسمية, dan البيئة غير الرسمية dipertahankan lengkap dalam bahasa Arab sesuai sumber.
 - Pembahasan lain disajikan dalam poin singkat, diagram, alur, dan visual perbandingan.
 - Tata letak Materi 3 dioptimalkan agar memenuhi area presentasi PC maupun HP tanpa halaman presentasi yang melebar keluar layar.
+
+
+### Pembaruan 27 November 2026
+- Materi 2: dalam mode **كشف تدريجي / muncul bertahap**, klik pertama menampilkan kartu dan teks Arab; klik kedua menampilkan terjemahan Indonesia. Pola ini berlaku pada semua kartu bilingual Materi 2, termasuk diagram batang.
+- Materi 3 pada HP dirancang untuk orientasi **landscape**. PWA meminta orientasi lanskap pada perangkat yang mendukung; jika dibuka potret, layar menampilkan instruksi memutar perangkat.
+- Kartu Materi 3 memakai ukuran font proporsional terhadap lebar kartu.
+
+### Pembaruan 27 November 2026 — v1.0.3
+- Materi 2: 71 kelompok bilingual diuji; tiap kelompok tampil dalam dua tahap (Arab, lalu terjemahan Indonesia).
+- Materi 3: tampilan PC dan HP lanskap memakai ukuran kartu dan font yang saling proporsional. Layar HP potret menampilkan petunjuk untuk memutar perangkat.
+- PWA dikonfigurasi untuk orientasi landscape.

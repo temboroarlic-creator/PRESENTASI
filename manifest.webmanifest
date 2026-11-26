@@ -13,7 +13,7 @@
     "fullscreen",
     "minimal-ui"
   ],
-  "orientation": "any",
+  "orientation": "landscape",
   "background_color": "#06283a",
   "theme_color": "#06283a",
   "icons": [

@@ -1,0 +1,42 @@
+/* Materi 2 only — Arabic first, Indonesian translation on the next click. */
+.lesson2-slide.lesson2-pair-stepping .lesson2-pair{
+  transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),filter .35s ease,visibility .35s ease;
+}
+.lesson2-slide.lesson2-pair-stepping .lesson2-pair:not(.revealed-ar){
+  opacity:0!important;visibility:hidden!important;transform:translateY(16px) scale(.975)!important;
+  filter:blur(6px)!important;pointer-events:none!important;
+}
+.lesson2-slide.lesson2-pair-stepping .lesson2-pair.revealed-ar{
+  opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;
+  animation:revealPop .56s cubic-bezier(.2,.8,.2,1) both;
+}
+.lesson2-slide.lesson2-pair-stepping .lesson2-id-part{
+  display:block;max-height:0!important;overflow:hidden!important;opacity:0!important;visibility:hidden!important;
+  margin-block:0!important;padding-block:0!important;transform:translateY(8px);
+  transition:max-height .42s ease,opacity .32s ease,transform .38s ease,margin .32s ease,padding .32s ease;
+}
+.lesson2-slide.lesson2-pair-stepping .lesson2-pair.revealed-id .lesson2-id-part{
+  max-height:24em!important;opacity:1!important;visibility:visible!important;transform:none!important;
+  margin-block:initial!important;padding-block:initial!important;
+}
+.lesson2-slide.lesson2-pair-stepping .lesson2-pair.revealed-id .lesson2-id-part:first-of-type{
+  animation:lesson2TranslationIn .45s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes lesson2TranslationIn{
+  from{opacity:0;transform:translateY(10px);filter:blur(4px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+/* Chart column becomes visible with its percentage, bar and Arabic label first. */
+.lesson2-slide.lesson2-pair-stepping .retention-col.revealed-ar{
+  opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;
+}
+.lesson2-slide.lesson2-pair-stepping .retention-col.revealed-ar .retention-bar{
+  height:var(--value);
+}
+@media(max-width:820px){
+  .lesson2-slide.lesson2-pair-stepping .retention-col.revealed-ar .retention-bar{
+    height:100%;width:var(--value);
+  }
+}
+.lesson2-slide.lesson2-pair-stepping .retention-cat .dual-id{min-height:0!important}
+.lesson2-slide.lesson2-pair-stepping .retention-col.revealed-id .retention-cat .dual-id{min-height:2.5em!important}

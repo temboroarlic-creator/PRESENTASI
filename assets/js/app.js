@@ -92,7 +92,23 @@
 
   function prepareSlide(slide){
     const chartStep=slide.classList.contains('lesson2-retention-slide');
+    const isLesson2=slide.classList.contains('lesson2-slide');
     document.body.classList.toggle('chart-step-active',chartStep);
+
+    if(isLesson2 && window.Material2Reveal){
+      const pairedStep=(revealMode==='step'||chartStep);
+      slide.classList.toggle('lesson2-pair-stepping',pairedStep);
+      revealItems=window.Material2Reveal.collect(slide);
+      revealedCount=0;
+      if(!pairedStep){
+        window.Material2Reveal.showAll(revealItems);
+        revealedCount=revealItems.length;
+      }
+      updateFoot();
+      return;
+    }
+
+    slide.classList.remove('lesson2-pair-stepping');
     revealItems=collectRevealItems(slide);
     revealedCount=0;
     revealItems.forEach((el,i)=>{
@@ -110,18 +126,48 @@
 
   function updateFoot(){
     if(!foot) return;
-    const chartStep=!!(slides[idx]&&slides[idx].classList.contains('lesson2-retention-slide'));
+    const activeSlide=slides[idx];
+    const chartStep=!!(activeSlide&&activeSlide.classList.contains('lesson2-retention-slide'));
+    const pairedStep=!!(activeSlide&&activeSlide.classList.contains('lesson2-pair-stepping'));
     let label=(idx+1)+' / '+slides.length;
-    if(chartStep||revealMode==='step') label+='  •  '+digits(revealedCount)+'/'+digits(revealItems.length);
+    if(pairedStep){
+      const pairTotal=Math.ceil(revealItems.length/2);
+      const pairShown=Math.ceil(revealedCount/2);
+      label+='  •  '+digits(pairShown)+'/'+digits(pairTotal);
+    }else if(revealMode==='step') label+='  •  '+digits(revealedCount)+'/'+digits(revealItems.length);
     foot.textContent=label;
+
     const chartCount=document.getElementById('retentionStepText');
-    if(chartCount&&chartStep) chartCount.textContent=digits(revealedCount)+' / ٦';
+    if(chartCount&&chartStep) chartCount.textContent=digits(Math.ceil(revealedCount/2))+' / ٦';
     if(revealHint){
-      revealHint.textContent=chartStep
-        ? (revealedCount<revealItems.length?'اضغط التالي لإظهار النسبة والترجمة التاليتين • Tekan Berikutnya untuk menampilkan data berikutnya':'اكتملت النسب الست • Semua data telah ditampilkan')
-        : (revealMode==='step'
+      if(pairedStep){
+        const nextStep=revealItems[revealedCount];
+        const complete=revealedCount>=revealItems.length;
+        revealHint.textContent=complete
+          ? 'اكتملت البطاقات والترجمات • Semua kartu dan terjemahan telah tampil — tekan Berikutnya untuk melanjutkan'
+          : nextStep.stage==='ar'
+            ? 'اضغط التالي لإظهار البطاقة والنص العربي • Klik Berikutnya untuk menampilkan kartu dan teks Arab'
+            : 'اضغط التالي لإظهار الترجمة الإندونيسية • Klik Berikutnya untuk menampilkan terjemahan Indonesia';
+      }else{
+        revealHint.textContent=revealMode==='step'
           ? (revealedCount<revealItems.length?'اضغط التالي أو انقر على مساحة الشريحة للكشف عن العنصر التالي':'اكتملت عناصر الشريحة — اضغط التالي للمتابعة')
-          : 'جميع العناصر ظاهرة');
+          : 'جميع العناصر ظاهرة';
+      }
+    }
+    const chartCopy=document.querySelector('.lesson2-retention-slide .retention-step-copy strong');
+    const chartSmall=document.querySelector('.lesson2-retention-slide .retention-step-copy small');
+    if(chartStep&&chartCopy&&chartSmall){
+      const nextStep=revealItems[revealedCount];
+      if(revealedCount>=revealItems.length){
+        chartCopy.textContent='اكتملت النسب والترجمات الست';
+        chartSmall.textContent='Semua persentase dan terjemahan telah ditampilkan.';
+      }else if(nextStep.stage==='ar'){
+        chartCopy.textContent='تظهر النسبة والعبارة العربية أولاً';
+        chartSmall.textContent='Persentase, batang, dan teks Arab muncul lebih dahulu.';
+      }else{
+        chartCopy.textContent='ثم تظهر الترجمة الإندونيسية';
+        chartSmall.textContent='Klik Berikutnya sekali lagi untuk menampilkan terjemahan Indonesia.';
+      }
     }
   }
 
@@ -181,6 +227,10 @@
     idx=0;
     renderLessonNavigation();
     document.body.classList.remove('home-mode');
+    document.body.classList.toggle('lesson3-active',currentLesson==='3');
+    if(currentLesson==='3' && screen.orientation && typeof screen.orientation.lock==='function'){
+      screen.orientation.lock('landscape').catch(()=>{});
+    }
     playSound('hero');
     go(0);
     if(window.lucide) lucide.createIcons();
@@ -189,6 +239,7 @@
   function returnToMaterials(){
     playSound('nav');
     document.body.classList.add('home-mode');
+    document.body.classList.remove('lesson3-active');
     allSlides.forEach(slide=>slide.classList.remove('on','prev'));
     if(settingsPanel) settingsPanel.hidden=true;
     if(progressBar) progressBar.style.width='0%';
@@ -201,18 +252,31 @@
   [backToMaterials,homeFab].forEach(btn=>btn&&btn.addEventListener('click',returnToMaterials));
 
   function revealNext(){
-    const chartStep=!!(slides[idx]&&slides[idx].classList.contains('lesson2-retention-slide'));
-    if(revealMode!=='step'&&!chartStep){playSound('nav');go(idx+1);return;}
+    const activeSlide=slides[idx];
+    const chartStep=!!(activeSlide&&activeSlide.classList.contains('lesson2-retention-slide'));
+    const pairedStep=!!(activeSlide&&activeSlide.classList.contains('lesson2-pair-stepping'));
+    if(revealMode!=='step'&&!chartStep&&!pairedStep){playSound('nav');go(idx+1);return;}
     if(revealedCount>=revealItems.length){playSound('nav');go(idx+1);return;}
     const item=revealItems[revealedCount];
-    if(item){item.classList.add('revealed');playSound(item.dataset.sfxType||'chart');revealedCount++;updateFoot();}
+    if(item){
+      if(pairedStep&&window.Material2Reveal) window.Material2Reveal.show(item);
+      else item.classList.add('revealed');
+      playSound(item.sfxType||item.dataset?.sfxType||'chart');
+      revealedCount++;
+      updateFoot();
+    }
   }
   function hideLastReveal(){
-    const chartStep=!!(slides[idx]&&slides[idx].classList.contains('lesson2-retention-slide'));
-    if((revealMode==='step'||chartStep)&&revealedCount>0){
+    const activeSlide=slides[idx];
+    const chartStep=!!(activeSlide&&activeSlide.classList.contains('lesson2-retention-slide'));
+    const pairedStep=!!(activeSlide&&activeSlide.classList.contains('lesson2-pair-stepping'));
+    if((revealMode==='step'||chartStep||pairedStep)&&revealedCount>0){
       revealedCount--;
       const item=revealItems[revealedCount];
-      if(item)item.classList.remove('revealed');
+      if(item){
+        if(pairedStep&&window.Material2Reveal) window.Material2Reveal.hide(item);
+        else item.classList.remove('revealed');
+      }
       updateFoot();
     }else go(idx-1);
   }

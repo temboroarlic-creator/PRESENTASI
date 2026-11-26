@@ -1,9 +1,10 @@
-const CACHE_NAME = 'khulasah-durus-v1.0.1';
+const CACHE_NAME = 'khulasah-durus-v1.0.3';
 const CORE_ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './assets/css/base.css', './assets/css/desktop.css', './assets/css/mobile.css',
   './assets/css/material-2-chart.css', './assets/css/material-3.css',
-  './assets/js/app.js',
+  './assets/css/material-2-paired-reveal.css', './assets/css/mobile-landscape.css',
+  './assets/js/material-2-reveal.js', './assets/js/app.js',
   './content/material-1.html', './content/material-2.html', './content/material-3.html',
   './assets/images/default-background.jpg',
   './assets/images/theme-mandala-green-background.webp',
