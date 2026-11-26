@@ -1,4 +1,4 @@
-const CACHE_NAME = 'khulasah-durus-v1.0.0';
+const CACHE_NAME = 'khulasah-durus-v1.0.1';
 const CORE_ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './assets/css/base.css', './assets/css/desktop.css', './assets/css/mobile.css',

@@ -7,7 +7,7 @@ Website presentasi interaktif dengan materi terpisah agar revisi dapat dilakukan
 - `index.html` — kerangka halaman, beranda, sidebar, dan kontrol presentasi.
 - `content/material-1.html` — isi Materi 1.
 - `content/material-2.html` — isi Materi 2 (Diklat Mengajar).
-- `content/material-3.html` — isi Materi 3 (البيئة اللغوية العربية).
+- `content/material-3.html` — isi Materi 3 (البيئة اللغوية العربية) — 14 slide ringkas; abstrak dihapus, definisi utama dipertahankan utuh, dan isi lain diringkas dalam diagram/poin.
 - `assets/css/base.css` — gaya dasar dan tema/background.
 - `assets/css/desktop.css` — tata letak PC dan fullscreen.
 - `assets/css/mobile.css` — tata letak HP dan safe-area.
@@ -55,4 +55,13 @@ Catatan isi: persentase diagram pada Materi 2 dipertahankan sesuai slide sumber 
 
 Setiap klik **Berikutnya** menampilkan satu kategori sebagai satu paket: batang, angka persentase, teks Arab, dan terjemahan Indonesia. Klik **Sebelumnya** menyembunyikan kembali kategori terakhir. Pengaturan ini khusus untuk slide diagram Materi 2; pengaturan tampil bertahap pada slide lain tetap mengikuti pilihan di panel pengaturan.
 
-Saat memperbarui file untuk versi baru, ubah nilai `CACHE_NAME` di `service-worker.js` (misalnya `v1.0.1`) agar browser mengambil aset terbaru, bukan memakai cache versi sebelumnya.
+Saat memperbarui file untuk versi baru, ubah nilai `CACHE_NAME` di `service-worker.js` (misalnya `v1.0.2`) agar browser mengambil aset terbaru, bukan memakai cache versi sebelumnya.
+
+
+## Catatan revisi Materi 3
+
+- Materi 3 diringkas menjadi 14 slide.
+- Slide abstrak dihapus.
+- Definisi البيئة, البيئة اللغوية, البيئة الرسمية, dan البيئة غير الرسمية dipertahankan lengkap dalam bahasa Arab sesuai sumber.
+- Pembahasan lain disajikan dalam poin singkat, diagram, alur, dan visual perbandingan.
+- Tata letak Materi 3 dioptimalkan agar memenuhi area presentasi PC maupun HP tanpa halaman presentasi yang melebar keluar layar.
